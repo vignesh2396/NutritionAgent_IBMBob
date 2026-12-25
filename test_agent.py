@@ -613,6 +613,16 @@ _run("File Persistence", "FP-05", "Saved file includes medical disclaimer",     
 # PRINT RESULTS TABLE
 # ═══════════════════════════════════════════════════════════════════════
 
+def test_nutribot_suite():
+    """Pytest entry point: all standalone checks must pass."""
+    assert results.failed == 0, (
+        f"{results.failed} test(s) failed out of {results.total}: "
+        + "; ".join(
+            f"[{r['test_id']}] {r['name']}" for r in results.rows if r["status"] == FAIL
+        )
+    )
+
+
 if __name__ == "__main__":
     sep = "─" * 100
     hdr = f"{'CAT':<22}{'ID':<10}{'TEST NAME':<52}{'STATUS':<10}DETAIL"
