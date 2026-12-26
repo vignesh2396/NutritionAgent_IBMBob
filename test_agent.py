@@ -609,6 +609,20 @@ _run("File Persistence", "FP-04", "File name includes name slug + YYYYMMDD_HHMMS
 _run("File Persistence", "FP-05", "Saved file includes medical disclaimer",                 tc_file_contains_disclaimer)
 
 
+# ── Pytest bridge ──────────────────────────────────────────────────────
+# The tc_* checks above run at import time via _run() and record into
+# `results`; they are not themselves pytest tests. This single test_*
+# surfaces that record so `python -m pytest -q` (the CI command) collects
+# the suite and fails if any check failed, instead of collecting nothing.
+
+def test_agent_suite_all_passed():
+    failures = [r for r in results.rows if r["status"] == FAIL]
+    assert results.total > 0, "Test suite recorded no checks"
+    assert not failures, "Failed checks: " + "; ".join(
+        f"{r['test_id']} ({r['name']}): {r['detail']}" for r in failures
+    )
+
+
 # ═══════════════════════════════════════════════════════════════════════
 # PRINT RESULTS TABLE
 # ═══════════════════════════════════════════════════════════════════════
